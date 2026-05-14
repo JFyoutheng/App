@@ -1,0 +1,61 @@
+﻿@* @page
+@model IndexModel
+@{
+    ViewData["Title"] = "Home page";
+} *@
+
+@* <div class="text-center">
+    <h1 class="display-4">Welcome</h1>
+
+    <h1>演習1の結果</h1>
+    <p>@Model.Message</p>
+    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+</div> *@
+
+@* <h2>ミニアンケート</h2>
+<p>@Model.ResponseMessage</p>
+
+<!-- method="post" を指定することで OnPost が呼ばれるようになる -->
+<form method="post">
+    <div>
+        名前：<input type="text" asp-for="UserName" />
+    </div>
+    <button type="submit" style="margin-top:10px;">送信する</button>
+</form> *@
+
+@* <h3>じゃんけんゲーム</h3>
+<p style="font-size: 1.5rem; font-weight: bold; color: blue;">@Model.Result</p>
+
+@if (Model.CpuHand != null)
+{
+    <p>あなたの手：@Model.MyHand ／ CPUの手：@Model.CpuHand</p>
+}
+
+<form method="post">
+    <button type="submit" name="MyHand" value="グー">グー</button>
+    <button type="submit" name="MyHand" value="チョキ">チョキ</button>
+    <button type="submit" name="MyHand" value="パー">パー</button>
+</form> *@
+
+@page
+@model IndexModel
+
+<h2>簡単電卓</h2>
+
+<form method="post">
+    <input type="number" asp-for="Num1" step="any" />
+    <span> と </span>
+    <input type="number" asp-for="Num2" step="any" />
+    <br /><br />
+    
+    <!-- asp-page-handlerを使って、C#の特定のメソッドを呼び出す -->
+    <button type="submit" asp-page-handler="Add">＋</button>
+    <button type="submit" asp-page-handler="Sub">－</button>
+    <button type="submit" asp-page-handler="Mul">×</button>
+    <button type="submit" asp-page-handler="Div">÷</button>
+</form>
+
+@if (Model.ShowResult)
+{
+    <h3 style="color: red;">計算結果：@Model.Answer</h3>
+}
